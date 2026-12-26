@@ -18,6 +18,10 @@ class Applicant(BaseModel):
     BILL_AMT1: float
     PAY_AMT1: float = Field(ge=0)
 
+@app.get("/")
+def home():
+    return {"message": "Credit Default API", "docs": "/docs"}
+
 @app.get('/health')
 def health():
     return {"status":"ok"}
