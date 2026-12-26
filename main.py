@@ -2,6 +2,9 @@ import joblib
 import pandas as pd 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field 
+import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
 bundle = joblib.load('model.joblib')
 model = bundle["model"]
@@ -30,9 +33,11 @@ def health():
 def predict(a:Applicant):
     X = pd.DataFrame([a.model_dump()])[FEATURES]
     p = float(model.predict_proba(X)[0,1])
+    decision = "refer" if p >= THRESHOLD else "approve"
+    logging.info(f"prediction pd={p:.4f} decision={decision}")
     return {
-    "probability_of_default": round(p, 4),
-    "decision": "refer" if p >= THRESHOLD else "approve",
-    "threshold": THRESHOLD,
+        "probability_of_default": round(p, 4),
+        "decision": decision,
+        "threshold": THRESHOLD,
     }
 
