@@ -37,3 +37,9 @@ Response:
 ## Limits
 
 This version uses six features and is a learning project, not a real lending tool.
+
+## Live demo
+
+https://credit-risk-api.happyhill-de332810.eastasia.azurecontainerapps.io/docs
+
+The first request can take up to a minute, because the app shuts down when idle.
